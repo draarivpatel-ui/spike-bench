@@ -100,9 +100,10 @@ test('run state survives a bookmark round trip through a URL hash', () => {
     stdp: { nPre: 20, rate: 25, drive: 'burst' },
   };
   const hash = N.stateToHash(ui);
-  const restored = N.stateFromHash('https://aariv.me/spike-bench/' + hash.split('#')[1] ? hash : hash);
+  const bookmarkUrl = 'https://aariv.me/spike-bench/' + hash;
+  const restored = N.stateFromHash(new URL(bookmarkUrl).hash);
   assert.deepEqual(N.stateFromHash(hash), ui);
-  assert.ok(restored);
+  assert.deepEqual(restored, ui);
 });
 
 test('runSelfTests output is JSON serializable for the page', () => {
