@@ -1099,6 +1099,21 @@ test('CorticalNetwork run count honors zero and stays reproducible after reset',
   assert.deepEqual(a.raster, b.raster);
 });
 
+test('CorticalNetwork reset restores plastic weights and repeatability', () => {
+  const net = new N.CorticalNetwork({ n: 24, seed: 19, stdp: true });
+  const initialMean = net.meanExcitatoryWeight();
+  const first = net.run(600);
+  assert.notEqual(net.meanExcitatoryWeight(), initialMean);
+  net.reset();
+  assert.equal(net.meanExcitatoryWeight(), initialMean);
+  const second = net.run(600);
+  net.reset();
+  const third = net.run(600);
+  assert.deepEqual(second.raster, third.raster);
+  assert.deepEqual(second.weightHistory, third.weightHistory);
+  assert.ok(first.totalSpikes > 0);
+});
+
 test('stdpDeltaW returns zero change for non finite pairings', () => {
   assert.equal(N.stdpDeltaW(NaN), 0);
   assert.equal(N.applySTDP(2, NaN), 2);

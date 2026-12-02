@@ -1025,11 +1025,13 @@ class CorticalNetwork {
       }
       this.weights.push(row);
     }
+    this.initialWeights = this.weights.map((row) => new Float64Array(row));
     this.reset();
   }
 
   reset() {
     this.rng = mulberry32(this.seed);
+    for (let j = 0; j < this.n; j += 1) this.weights[j].set(this.initialWeights[j]);
     for (let i = 0; i < this.n; i += 1) {
       const p = IZH_TYPES[this.types[i]];
       this.v[i] = -65;
@@ -1865,6 +1867,10 @@ function stdpExperiment(options = {}) {
     if (k % recordStride === 0) {
       trajectory.push({ t, weights: Array.from(weights) });
     }
+  }
+  const endT = steps * dt;
+  if (!trajectory.length || trajectory[trajectory.length - 1].t !== endT) {
+    trajectory.push({ t: endT, weights: Array.from(weights) });
   }
 
   const finalWeights = Array.from(weights);

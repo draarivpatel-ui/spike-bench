@@ -117,6 +117,13 @@ test('final weights equal the last trajectory snapshot', () => {
   assert.deepEqual(r.weights.final, last.weights);
 });
 
+test('weight trajectory always includes the final state off the recording grid', () => {
+  const r = N.stdpExperiment({ nPre: 5, duration: 401, seed: 8, recordEvery: 4 });
+  const last = r.weights.trajectory[r.weights.trajectory.length - 1];
+  assert.equal(last.t, 401);
+  assert.deepEqual(last.weights, r.weights.final);
+});
+
 /* =============================================================== *
  * Pair events and the spike timing correlation record
  * =============================================================== */
