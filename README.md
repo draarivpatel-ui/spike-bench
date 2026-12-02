@@ -31,7 +31,7 @@ No dependencies, no build step, no network access of any kind.
 ## Workbench
 
 Open `index.html` in a browser or visit the live workbench at
-<https://aariv.me/spike-bench/>. Four tabs share one session:
+<https://aariv.xyz/spike-bench/>. Four tabs share one session:
 
 - **Clamp**: the original workbench. Presets, current and voltage clamp,
   TTX and TEA, spike stats, CSV export.
