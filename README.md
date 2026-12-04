@@ -6,6 +6,10 @@ microcircuit sandbox, firing rate tuning curves, phase plane portraits,
 SHA-256 verified exports and a self test battery that runs in the page.
 No dependencies, no build step, no network access of any kind.
 
+**Live demo:** <https://aariv.xyz/spike-bench/>
+
+**Devpost submission:** [DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md)
+
 ## Engine
 
 `src/neuro.js` runs in Node and in the browser as `window.SpikeBench`.
@@ -30,8 +34,8 @@ No dependencies, no build step, no network access of any kind.
 
 ## Workbench
 
-Open `index.html` in a browser or visit the live workbench at
-<https://aariv.xyz/spike-bench/>. Four tabs share one session:
+Open `index.html` in a browser, serve the folder with `node scripts/serve.mjs`,
+or visit the live workbench at <https://aariv.xyz/spike-bench/>. Four tabs share one session:
 
 - **Clamp**: the original workbench. Presets, current and voltage clamp,
   TTX and TEA, spike stats, CSV export.
