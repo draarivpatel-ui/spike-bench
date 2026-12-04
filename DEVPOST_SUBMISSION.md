@@ -9,14 +9,14 @@ Spike Bench turns one offline browser page into a computational neuroscience lab
 - Live demo: <https://aariv.xyz/spike-bench/>
 - Repository: <https://github.com/draarivpatel-ui/spike-bench>
 
-## 60-second judge demo script
+## 30-second judge demo script
 
-- **0:00-0:08** Open the live demo. Point out the four real tabs across the top: **Clamp**, **STDP Sandbox**, **F-I and Phase**, and **Export and Tests**.
-- **0:08-0:20** In **Clamp**, click the **Single Spike** preset. The preset applies and runs immediately: the membrane trace shows a full action potential, the stimulus trace shows the current step, and the stat row updates **Spikes**, **Rate, Hz**, **Peak, mV**, **Half width, ms**, and **AHP, mV**.
-- **0:20-0:30** Click **TTX Block**, then **TEA Block**, to show how the same protocol changes when sodium or potassium conductances are reduced. Mention that **Voltage Clamp** switches the readout to the clamp currents and exposes the iNa and iK legend.
-- **0:30-0:40** Open **STDP Sandbox**. Keep **Synchronized bursts**, 16 synapses, and the visible seed, then press **Run STDP**. Point to the weight trajectories, the delta t versus delta w correlation plot, the presynaptic raster, and the LTP/LTD event counters.
-- **0:40-0:50** Open **F-I and Phase** and press **Run Sweep**. The page reports **Rheobase**, **First spiking I**, and **Max rate, Hz** beside the f-I curve. Then press **Run Portrait** with the default Izhikevich regular-spiking model to show the trajectory, nullclines, and equilibria.
-- **0:50-1:00** Open **Export and Tests** and press **Run Self-Tests**. Close on the in-page pass list, the **Bookmark Link** button, and the export buttons for **Session JSON + SHA-256** and CSV data: the demo is not just visual, it is reproducible and verifiable.
+- **0:00-0:02** Open the live demo and click the one-click **Run 30s Judge Demo** button in the proof section above the tabs. The problem statement and polite live proof card are visible before any scrolling.
+- **0:02-0:05** Watch the **Clamp** tab run the healthy Hodgkin-Huxley step. The membrane trace, spike markers, and proof card report the real computed spike count, rate, peak, and half width.
+- **0:05-0:10** The demo applies the TTX block comparison. The trace and stats change because the same engine now computes zero spikes with sodium conductance blocked.
+- **0:10-0:17** The **STDP Sandbox** opens with a deterministic synchronized-burst microcircuit. Weight trajectories, the timing-correlation plot, raster, postsynaptic spike count, LTP/LTD counts, and mean weight delta all come from the seeded engine run.
+- **0:17-0:24** The **F-I and Phase** tab runs the current sweep and Izhikevich regular-spiking portrait. Read the computed rheobase, maximum firing rate, spike count, and limit-cycle outcome in the live proof card.
+- **0:24-0:30** The **Export and Tests** tab builds a verified session bundle in memory and checks its SHA-256 checksum. Finish on the computed PASS or REVIEW verdict, then optionally inspect export buttons, bookmarking, or the self-test battery.
 
 ## Inspiration
 

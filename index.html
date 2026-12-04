@@ -29,6 +29,24 @@
       </div>
     </header>
 
+    <section class="judge" aria-labelledby="judge-title">
+      <div class="judge-copy">
+        <h2 id="judge-title">30 second judge proof</h2>
+        <p class="judge-problem">Neuroscience learners lose intuition and reviewers lose trust when neuron demos hide the math; Spike Bench computes real Hodgkin-Huxley spikes, synaptic plasticity, rheobase, limit cycles, and checksum-verified proof offline.</p>
+      </div>
+      <div class="judge-panel">
+        <button type="button" id="judge-demo" class="btn btn-primary">Run 30s Judge Demo</button>
+        <div id="judge-proof" class="judge-proof" aria-live="polite" role="status">
+          <div class="judge-row"><span>Status</span><b id="judge-status">Ready</b></div>
+          <div class="judge-row"><span>Hodgkin-Huxley</span><b id="judge-hh">Not run</b></div>
+          <div class="judge-row"><span>STDP plasticity</span><b id="judge-stdp">Not run</b></div>
+          <div class="judge-row"><span>F-I and phase</span><b id="judge-fi">Not run</b></div>
+          <div class="judge-row"><span>Verified export</span><b id="judge-digest">Not run</b></div>
+          <div class="judge-row verdict"><span>Verdict</span><b id="judge-verdict">Waiting for the button</b></div>
+        </div>
+      </div>
+    </section>
+
     <section id="tab-clamp" class="bench" role="tabpanel" aria-labelledby="tab-btn-clamp" tabindex="0">
       <nav class="presets" aria-label="Preset protocols">
         <button class="preset" type="button" data-preset="rest">Resting</button>
@@ -287,5 +305,6 @@
   <script src="js/stdp.js"></script>
   <script src="js/fi.js"></script>
   <script src="js/lab.js"></script>
+  <script src="js/judge.js"></script>
 </body>
 </html>

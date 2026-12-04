@@ -375,6 +375,86 @@ h1 {
   font-size: 0.75rem;
 }
 
+.judge {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  gap: 18px;
+  align-items: stretch;
+  margin: -4px 0 24px;
+  padding: 18px;
+  background:
+    linear-gradient(135deg, rgba(102, 217, 255, 0.11), rgba(255, 157, 61, 0.08)),
+    var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.judge h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.15;
+}
+
+.judge-problem {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+.judge-panel {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+#judge-demo {
+  width: fit-content;
+  min-width: 190px;
+}
+
+.judge-proof {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.judge-row {
+  display: grid;
+  grid-template-columns: minmax(104px, 0.8fr) minmax(0, 1.2fr);
+  gap: 10px;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.judge-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.judge-row span {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.judge-row b {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.judge-row.verdict b { color: var(--shard); }
+
+@media (max-width: 760px) {
+  .judge { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 640px) {
   .top { align-items: flex-start; flex-direction: column; }
   .control-actions { flex-wrap: wrap; }
